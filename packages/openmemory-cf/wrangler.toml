@@ -1,0 +1,39 @@
+name = "openmemory-cf"
+main = "src/index.ts"
+compatibility_date = "2026-05-05"
+
+[vars]
+OM_VEC_DIM = "768"
+OM_WARM_VEC_DIM = "128"
+OM_COLD_VEC_DIM = "32"
+OM_VECTOR_DIMENSION_COMPRESSION = "true"
+OM_VECTOR_WARM_SALIENCE = "0.5"
+OM_VECTOR_COLD_SALIENCE = "0.25"
+OM_EMBEDDING_MODEL = "@cf/baai/bge-base-en-v1.5"
+OM_DECAY_INTERVAL_MINUTES = "1440"
+OM_REFLECT_INTERVAL_MINUTES = "60"
+OM_USER_SUMMARY_INTERVAL_MINUTES = "30"
+OM_AUTO_REFLECT = "true"
+
+[ai]
+binding = "AI"
+
+[[vectorize]]
+binding = "OPENMEMORY_VECTOR_HOT"
+index_name = "openmemory-cf-768"
+
+[[vectorize]]
+binding = "OPENMEMORY_VECTOR_WARM"
+index_name = "openmemory-cf-128"
+
+[[vectorize]]
+binding = "OPENMEMORY_VECTOR_COLD"
+index_name = "openmemory-cf-32"
+
+[[durable_objects.bindings]]
+name = "OPENMEMORY_OBJECT"
+class_name = "OpenMemoryObject"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["OpenMemoryObject"]

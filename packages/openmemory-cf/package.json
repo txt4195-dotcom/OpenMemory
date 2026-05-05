@@ -1,0 +1,19 @@
+{
+  "name": "openmemory-cf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cloudflare-native OpenMemory runtime using Durable Objects, SQLite, Vectorize, and Workers AI.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "wrangler": "^4.34.0"
+  }
+}
