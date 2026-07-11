@@ -37,9 +37,6 @@ RUN mkdir -p /data \
  && chown -R appuser:appgroup /data /app \
  && chmod -R go-w /app
 
-# Switch to non-root user
-USER appuser
-
 # Expose the application port
 EXPOSE 8080
 

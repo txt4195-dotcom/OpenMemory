@@ -26,6 +26,7 @@ export function mem(app: any) {
                 j(b.tags || []),
                 b.metadata,
                 b.user_id,
+                b.project_id,
             );
             res.json(m);
 
@@ -76,6 +77,7 @@ export function mem(app: any) {
                 sectors: b.filters?.sector ? [b.filters.sector] : undefined,
                 minSalience: b.filters?.min_score,
                 user_id: b.filters?.user_id || b.user_id,
+                project_id: b.filters?.project_id || b.project_id,
                 startTime: b.filters?.startTime ?? b.startTime,
                 endTime: b.filters?.endTime ?? b.endTime,
             };
